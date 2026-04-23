@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Unit 3 People — Interactive Grade 1 ESL Revision App with vocabulary, grammar, phonics, video comprehension, and story writing.">
+  <meta name="theme-color" content="#5B8C5A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Unit 3: People — Revision App</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════ VIEW: WELCOME ═══════ -->
+  <section id="view-welcome" class="view active">
+    <span class="welcome-emoji">👋🌿</span>
+    <h1 class="welcome-title">Let's Revise!</h1>
+    <p class="welcome-unit">Unit 3 · People</p>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-label" id="progress-label">0 / 6 complete</p>
+    </div>
+
+    <p class="name-prompt">Tap your name to start!</p>
+    <div class="name-grid" id="name-grid">
+      <!-- Populated by app.js -->
+    </div>
+
+    <button class="start-btn" id="start-btn" disabled>
+      <span>Start!</span>
+      <span class="btn-icon">🚀</span>
+    </button>
+  </section>
+
+  <!-- ═══════ VIEW: VOCABULARY ═══════ -->
+  <section id="view-vocab" class="view"></section>
+
+  <!-- ═══════ VIEW: VIDEO COMPREHENSION ═══════ -->
+  <section id="view-video" class="view"></section>
+
+  <!-- ═══════ VIEW: ANALYZE ═══════ -->
+  <section id="view-analyze" class="view"></section>
+
+  <!-- ═══════ VIEW: EVALUATE ═══════ -->
+  <section id="view-evaluate" class="view"></section>
+
+  <!-- ═══════ VIEW: CREATE ═══════ -->
+  <section id="view-create" class="view"></section>
+
+  <!-- ═══════ VIEW: STORY ═══════ -->
+  <section id="view-story" class="view"></section>
+
+  <!-- ═══════ VIEW: COMPLETION ═══════ -->
+  <section id="view-complete" class="view"></section>
+
+  <!-- ═══════ BOTTOM NAVIGATION ═══════ -->
+  <nav id="bottom-nav" aria-label="Module navigation"></nav>
+
+  <!-- ═══════ SCRIPTS ═══════ -->
+  <script src="js/tts_map.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/analyze.js"></script>
+  <script src="js/evaluate.js"></script>
+  <script src="js/create.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

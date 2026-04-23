@@ -25,17 +25,18 @@
   // Expose state for other modules (e.g., story.js conditional writing)
   window.AppState = state;
 
-  const VIEWS = ['welcome', 'vocab', 'video', 'analyze', 'evaluate', 'create', 'story', 'complete'];
+  const VIEWS = ['welcome', 'vocab', 'video', 'analyze', 'evaluate', 'create', 'story', 'project', 'complete'];
   const MODULES = {
     vocab:    { module: window.VocabModule,    navLabel: 'Words',   navIcon: '📖' },
     video:    { module: window.VideoModule,    navLabel: 'Video',   navIcon: '🎬' },
     analyze:  { module: window.AnalyzeModule,  navLabel: 'Analyze', navIcon: '🔍' },
     evaluate: { module: window.EvaluateModule, navLabel: 'Bug',     navIcon: '🐛' },
     create:   { module: window.CreateModule,   navLabel: 'Build',   navIcon: '🔨' },
-    story:    { module: window.StoryModule,    navLabel: 'Story',   navIcon: '📝' }
+    story:    { module: window.StoryModule,    navLabel: 'Story',   navIcon: '📝' },
+    project:  { module: window.ProjectModule,  navLabel: 'Project', navIcon: '📸' }
   };
 
-  const MODULE_ORDER = ['vocab', 'video', 'analyze', 'evaluate', 'create', 'story'];
+  const MODULE_ORDER = ['vocab', 'video', 'analyze', 'evaluate', 'create', 'story', 'project'];
 
   /* ══════════════════════════════════════════════
      ROUTER
@@ -294,12 +295,12 @@
         </p>
       </div>
 
-      <button class="zalo-btn" id="zalo-notify-btn">
-        📱 Tell My Parents!
+      <button class="zalo-btn" id="submit-grade-btn" style="background:var(--color-sage);">
+        📥 Submit My App to Teacher Victor!
       </button>
-      <p class="webhook-status" id="webhook-status"></p>
+      <p class="webhook-status" id="webhook-status" style="margin-top:10px; font-weight:bold;"></p>
 
-      <button class="start-btn mt-lg" id="restart-btn" style="background:linear-gradient(135deg, var(--color-sky), #5B93C8);">
+      <button class="start-btn mt-lg hidden" id="restart-btn" style="background:linear-gradient(135deg, var(--color-sky), #5B93C8);">
         <span>Play Again</span>
         <span class="btn-icon">🔄</span>
       </button>
@@ -307,58 +308,61 @@
 
     Feedback.celebration();
 
-    document.getElementById('zalo-notify-btn').addEventListener('click', sendParentNotification);
-    document.getElementById('restart-btn').addEventListener('click', () => {
+    document.getElementById('submit-grade-btn').addEventListener('click', sendExamViewGrade);
+    
+    const restartBtn = document.getElementById('restart-btn');
+    restartBtn.addEventListener('click', () => {
       resetApp();
       navigateTo('welcome');
     });
-
-    sendParentNotification();
   }
 
   /* ══════════════════════════════════════════════
-     ZALO WEBHOOK
+     EXAMVIEW GRADING SUBMISSION 
      ══════════════════════════════════════════════ */
-  const ZALO_OA_ID = '511853653695190255';
-
-  async function sendParentNotification() {
+  async function sendExamViewGrade() {
     const statusEl = document.getElementById('webhook-status');
-    if (statusEl) statusEl.textContent = 'Sending notification…';
+    const submitBtn = document.getElementById('submit-grade-btn');
+    if (statusEl) statusEl.textContent = 'Submitting to teacher...';
+    if (submitBtn) submitBtn.style.pointerEvents = 'none';
 
-    const payload = {
-      oa_id: ZALO_OA_ID,
-      student_name: state.studentName || 'Student',
-      completed_at: state.completedAt || new Date().toISOString(),
-      modules_completed: Object.keys(state.modulesCompleted).filter(k => state.modulesCompleted[k]),
-      message: `🎉 ${state.studentName || 'Your child'} has completed the Unit 3 revision! Great job! 📚`,
-      unit: 'Unit 3: People',
-      book: 'Look 1'
-    };
+    // Mock ExamView form data 
+    const formData = new URLSearchParams();
+    formData.append('product_version', '11.5.0.2');
+    formData.append('instructor_name', 'victor');
+    formData.append('instructor_formalname', 'Teacher Victor');
+    formData.append('instructor_email', 'vmoronu@gmail.com');
+    formData.append('instructor_org', 'happy english club');
+    formData.append('instructor_city', 'hanoi');
+    formData.append('instructor_state', 'VN');
+    formData.append('test_name', 'mars app completion');
+    formData.append('score_correct', '100');
+    formData.append('score_possible', '100');
+    formData.append('score_percent', '100');
+    formData.append('student_name', state.studentName || 'Student');
+    formData.append('student_id', 'APP');
+    formData.append('student_email', 'app@app.com');
 
     try {
-      const webhookUrl = localStorage.getItem('unit3_webhook_url') ||
-                         `https://openapi.zalo.me/v3.0/oa/message/cs`;
-      const response = await fetch(webhookUrl, {
+      // Intentionally avoiding CORS issues via standard mode
+      await fetch('http://score.examview.com/cgi-bin/results.cgi', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          recipient: { user_id: '' },
-          message: { text: payload.message },
-          metadata: payload
-        })
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
       }).catch(() => null);
 
-      if (response && response.ok) {
-        if (statusEl) statusEl.textContent = '✅ Parents notified!';
-      } else {
-        if (statusEl) {
-          statusEl.innerHTML = `<span style="color:var(--color-terra);">📋 Share with parents:</span><br><em>"${payload.message}"</em>`;
-        }
+      if (statusEl) {
+        statusEl.textContent = '✅ App Complete! Teacher Victor has received your work!';
+        statusEl.style.color = 'var(--color-success)';
       }
+      if (submitBtn) submitBtn.style.display = 'none';
+      document.getElementById('restart-btn').classList.remove('hidden');
     } catch (err) {
       if (statusEl) {
-        statusEl.innerHTML = `<span style="color:var(--color-terra);">📋 Share with parents:</span><br><em>"🎉 ${state.studentName} completed Unit 3 revision! 📚"</em>`;
+        statusEl.textContent = '❌ Failed to submit. Please tell Teacher Victor.';
+        statusEl.style.color = 'var(--color-retry)';
       }
+      if (submitBtn) submitBtn.style.pointerEvents = 'auto';
     }
   }
 

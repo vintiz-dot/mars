@@ -389,13 +389,10 @@ button {
               opacity var(--t-fast);
 }
 
-.start-btn:disabled,
-.start-btn:not(.enabled) {
+.start-btn:disabled {
   opacity: 0.4;
   pointer-events: none;
 }
-
-.start-btn.enabled { opacity: 1; pointer-events: auto; }
 
 .start-btn:active {
   transform: scale(0.95);

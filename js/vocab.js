@@ -258,11 +258,12 @@ window.VocabModule = (() => {
   /* ── PHONICS MODE ── */
   function renderPhonics() {
     const phonics = AppData.phonics;
+    let tappedWords = new Set();
 
     container.innerHTML = `
       <div class="section-header">
         <h1>🔤 Phonics</h1>
-        <p class="subtitle">Letters i, j, k, l</p>
+        <p class="subtitle">Listen to all the words to unlock the next section!</p>
       </div>
 
       <div class="track-player">
@@ -284,7 +285,7 @@ window.VocabModule = (() => {
         `).join('')}
       </div>
 
-      <button class="start-btn mt-lg" id="phonics-next-btn">
+      <button class="start-btn mt-lg hidden" id="phonics-next-btn">
         <span>Sing a Song! 🎵</span>
       </button>
     `;
@@ -298,6 +299,22 @@ window.VocabModule = (() => {
       if (btn) {
         e.stopPropagation();
         AudioCtrl.speak(btn.dataset.word);
+        
+        // Track interacted words
+        if (mode === 'phonics') {
+          tappedWords.add(btn.dataset.word);
+          btn.style.boxShadow = 'var(--shadow-glow-success)';
+          btn.style.borderColor = 'var(--color-success)';
+          
+          if (tappedWords.size >= phonics.length) {
+            const nextBtn = document.getElementById('phonics-next-btn');
+            if (nextBtn && nextBtn.classList.contains('hidden')) {
+              nextBtn.classList.remove('hidden');
+              nextBtn.classList.add('animate-success');
+              Feedback.success(nextBtn);
+            }
+          }
+        }
       }
     });
 

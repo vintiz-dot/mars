@@ -232,6 +232,19 @@ window.CreateModule = (() => {
 
       // Show result
       const resultEl = document.getElementById('create-result');
+      
+      let notebookPrompt = resultEl.querySelector('.notebook-prompt');
+      if (!notebookPrompt) {
+        notebookPrompt = document.createElement('p');
+        notebookPrompt.className = 'notebook-prompt';
+        notebookPrompt.style.fontWeight = 'bold';
+        notebookPrompt.style.color = 'var(--color-plum)';
+        notebookPrompt.style.marginTop = '10px';
+        notebookPrompt.style.animation = 'popIn 0.5s ease-out';
+        resultEl.appendChild(notebookPrompt);
+      }
+      notebookPrompt.innerHTML = '✏️ Now write this in your notebook!';
+
       resultEl.querySelector('.sentence-en').textContent = targetWords.join(' ');
       resultEl.classList.add('visible');
 

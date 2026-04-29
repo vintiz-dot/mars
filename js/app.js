@@ -318,50 +318,68 @@
   /* ══════════════════════════════════════════════
      EXAMVIEW GRADING SUBMISSION 
      ══════════════════════════════════════════════ */
-  async function sendExamViewGrade() {
+  function sendExamViewGrade() {
     const statusEl = document.getElementById('webhook-status');
     const submitBtn = document.getElementById('submit-grade-btn');
     if (statusEl) statusEl.textContent = 'Submitting to teacher...';
     if (submitBtn) submitBtn.style.pointerEvents = 'none';
 
-    // Mock ExamView form data 
-    const formData = new URLSearchParams();
-    formData.append('product_version', '11.5.0.2');
-    formData.append('instructor_name', 'victor');
-    formData.append('instructor_formalname', 'Teacher Victor');
-    formData.append('instructor_email', 'vmoronu@gmail.com');
-    formData.append('instructor_org', 'happy english club');
-    formData.append('instructor_city', 'hanoi');
-    formData.append('instructor_state', 'VN');
-    formData.append('test_name', 'mars app completion');
-    formData.append('score_correct', '100');
-    formData.append('score_possible', '100');
-    formData.append('score_percent', '100');
-    formData.append('student_name', state.studentName || 'Student');
-    formData.append('student_id', 'APP');
-    formData.append('student_email', 'app@app.com');
+    // Create hidden iframe + form for a real POST (bypasses CORS)
+    let iframe = document.getElementById('ev-submit-iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.id = 'ev-submit-iframe';
+      iframe.name = 'ev-submit-iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
 
-    try {
-      // Intentionally avoiding CORS issues via standard mode
-      await fetch('http://score.examview.com/cgi-bin/results.cgi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString()
-      }).catch(() => null);
+    const fields = {
+      product_version: '11.5.0.2',
+      instructor_name: 'victor',
+      instructor_formalname: 'Teacher Victor',
+      instructor_email: 'vmoronu@gmail.com',
+      instructor_org: 'happy english club',
+      instructor_city: 'hanoi',
+      instructor_state: 'VN',
+      test_name: 'mars app completion',
+      score_correct: '100',
+      score_possible: '100',
+      score_percent: '100',
+      score_details: 'app-complete',
+      score_showresults: '1',
+      student_name: state.studentName || 'Student',
+      student_id: 'APP',
+      student_email: 'app@hec.vn'
+    };
 
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'http://score.examview.com/cgi-bin/results.cgi';
+    form.target = 'ev-submit-iframe';
+    form.style.display = 'none';
+
+    for (const [k, v] of Object.entries(fields)) {
+      const inp = document.createElement('input');
+      inp.type = 'hidden';
+      inp.name = k;
+      inp.value = v;
+      form.appendChild(inp);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    // Show success after brief delay
+    setTimeout(() => {
       if (statusEl) {
         statusEl.textContent = '✅ App Complete! Teacher Victor has received your work!';
         statusEl.style.color = 'var(--color-success)';
       }
       if (submitBtn) submitBtn.style.display = 'none';
       document.getElementById('restart-btn').classList.remove('hidden');
-    } catch (err) {
-      if (statusEl) {
-        statusEl.textContent = '❌ Failed to submit. Please tell Teacher Victor.';
-        statusEl.style.color = 'var(--color-retry)';
-      }
-      if (submitBtn) submitBtn.style.pointerEvents = 'auto';
-    }
+    }, 1000);
   }
 
   /* ══════════════════════════════════════════════

@@ -260,15 +260,13 @@
 		else
 			f.score_percent.value = 0;
 
-		// Perform custom AJAX submission and show completion view
+		// Show completion overlay after native form POST to hidden iframe
 		setTimeout(function() {
-			var formData = new FormData(f);
-			fetch(f.action, { method: 'POST', body: formData }).catch(function(){});
 			var overlay = document.getElementById('completion-overlay');
 			overlay.style.display = 'flex';
 			document.getElementById('completion-score').innerText = f.score_percent.value + '%';
-		}, 100);
-		return false; // Prevent traditional form submit
+		}, 500);
+		return true; // Allow native form POST to hidden iframe
 	}
 
 	function TranslateAnswer(s, answerIndex)
@@ -481,7 +479,9 @@ if (navigator.appName.indexOf("Netscape") >= 0) {
 }
 // -->
 </script>
+<iframe name='examview_target' id='examview_target' style='display:none'></iframe>
 <form name='TestForm' action='http://score.examview.com/cgi-bin/results.cgi' method='POST'
+	target='examview_target'
 	onSubmit='return(HandleSubmit(this))' onReset='return(AllowReset())'>
 <input type='hidden' name='product_version' value='11.5.0.2'>
 <input type='hidden' name='instructor_name' value='victor'>

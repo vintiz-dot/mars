@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>I Have / I Don't Have — Grade 1 Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #7EB09B;
+  --plum: #A388C4;
+  --sky: #6FACD5;
+  --peach: #F4A97E;
+  --rose: #E8889A;
+  --bg: #F4F7F6;
+  --card: rgba(255,255,255,0.95);
+  --radius: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', 'Comic Sans MS', sans-serif;
+  background: var(--bg);
+  color: #333;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+/* ── layout ── */
+.worksheet {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0,0,0,.08);
+  padding: 36px 32px 40px;
+}
+.hec-header { text-align: center; margin-bottom: 12px; }
+.hec-header img { max-height: 100px; }
+
+/* ── title block ── */
+.ws-title {
+  text-align: center;
+  margin-bottom: 4px;
+}
+.ws-title h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--plum), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ws-title .subtitle {
+  font-size: 1.05rem;
+  color: #888;
+  font-weight: 600;
+}
+
+/* ── student row ── */
+.student-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 18px 0 28px;
+}
+.student-row label {
+  font-weight: 700;
+  font-size: .95rem;
+}
+.student-row input[type="text"] {
+  padding: 8px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 220px;
+  transition: border-color .2s;
+}
+.student-row input:focus { border-color: var(--sky); outline: none; }
+
+/* ── section headers ── */
+.part-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 14px;
+}
+.part-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plum);
+  color: #fff;
+  font-weight: 800;
+  font-size: .95rem;
+  border-radius: 12px;
+  padding: 6px 16px;
+  white-space: nowrap;
+}
+.part-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #444;
+}
+.part-instruction {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+/* ── word grid ── */
+.word-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #e8e8e8;
+  margin-bottom: 24px;
+}
+.word-col-header {
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 12px 18px;
+  text-align: center;
+}
+.word-col-header.school { background: var(--sky); color: #fff; }
+.word-col-header.family { background: var(--rose); color: #fff; }
+.word-item {
+  padding: 9px 18px;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.word-item:nth-child(odd) { background: #fafcff; }
+
+/* ── sentence box ── */
+.sentence-box {
+  background: linear-gradient(135deg, #f0faf6, #f4f0fa);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  border-left: 5px solid var(--sage);
+}
+.sentence-box h3 {
+  font-size: 1.1rem;
+  color: var(--sage);
+  margin-bottom: 8px;
+}
+.sentence-box .pattern {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.sentence-box .pattern .tick { color: #4CAF50; }
+.sentence-box .pattern .cross { color: #E53935; }
+.sentence-box .example {
+  font-size: .95rem;
+  color: #777;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* ── special words ── */
+.special-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+@media (max-width: 600px) { .special-words { grid-template-columns: 1fr; } }
+.special-card {
+  border-radius: 16px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.special-card.too-card {
+  background: linear-gradient(135deg, #e3f0ff, #d9e8ff);
+  border: 2px solid var(--sky);
+}
+.special-card.way-card {
+  background: linear-gradient(135deg, #fce8f0, #f9d6e2);
+  border: 2px solid var(--rose);
+}
+.special-card .word-label {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.special-card .vn-label {
+  font-size: .85rem;
+  color: #888;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+.special-card .dialogue {
+  font-size: .92rem;
+  line-height: 1.7;
+}
+.special-card .dialogue strong { color: #555; }
+.special-card .tip {
+  margin-top: 8px;
+  font-size: .85rem;
+  background: rgba(255,255,255,.6);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #666;
+}
+
+/* ── picture writing cards ── */
+.picture-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.pic-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  background: #fff;
+  border: 2px solid #eee;
+  border-radius: 18px;
+  padding: 18px;
+  transition: box-shadow .25s, border-color .25s;
+  align-items: center;
+}
+.pic-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,.07);
+  border-color: var(--sky);
+}
+.pic-card .pic-num {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: var(--plum);
+  color: #fff;
+  font-weight: 800;
+  font-size: .9rem;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pic-card .pic-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8f8fa;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pic-card .pic-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pic-card .answer-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pic-card .answer-area .choice-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.choice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  transition: all .2s;
+  user-select: none;
+}
+.choice-btn:hover { border-color: var(--sky); background: #eef6fc; }
+.choice-btn.selected-have {
+  border-color: #4CAF50;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.choice-btn.selected-dont {
+  border-color: #E53935;
+  background: #ffebee;
+  color: #c62828;
+}
+.pic-card textarea {
+  width: 100%;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: none;
+  min-height: 52px;
+  transition: border-color .2s;
+}
+.pic-card textarea:focus { border-color: var(--sky); outline: none; }
+
+@media (max-width: 560px) {
+  .pic-card { grid-template-columns: 1fr; }
+  .pic-card .pic-wrap { max-width: 200px; margin: 0 auto; }
+}
+
+/* ── submit area ── */
+.submit-area {
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 2px dashed #e0e0e0;
+}
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--sage), #5b9f84);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 40px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(126,176,155,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(126,176,155,.5); }
+.submit-btn:active { transform: scale(.97); }
+
+/* ── completion overlay ── */
+#completion-overlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,.96);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+#completion-overlay h1 { color: var(--sage); font-size: 2.6rem; margin-bottom: 8px; }
+#completion-overlay p { font-size: 1.2rem; color: #777; }
+</style>
+</head>
+<body>
+<form name="TestForm" action="http://score.examview.com/cgi-bin/results.cgi" method="POST"
+  onsubmit="return HandleSubmit(this)" onreset="return AllowReset()">
+
+<!-- Hidden ExamView fields -->
+<input type="hidden" name="product_version" value="11.5.0.2">
+<input type="hidden" name="instructor_name" value="victor">
+<input type="hidden" name="instructor_formalname" value="Teacher Victor">
+<input type="hidden" name="instructor_email" value="vmoronu@gmail.com">
+<input type="hidden" name="instructor_org" value="happy english club">
+<input type="hidden" name="instructor_city" value="hanoi">
+<input type="hidden" name="instructor_state" value="VN">
+<input type="hidden" name="test_name" value="I Have I Dont Have - Grade 1 PYP">
+<input type="hidden" name="other_label" value="Other">
+<input type="hidden" name="test_mixed_questions" value="1">
+<input type="hidden" name="score_correct" value="0">
+<input type="hidden" name="score_possible" value="0">
+<input type="hidden" name="score_percent" value="0">
+<input type="hidden" name="score_subjective" value="5">
+<input type="hidden" name="score_details" value="">
+<input type="hidden" name="score_showresults" value="1">
+<input type="hidden" name="student_id" value="">
+<input type="hidden" name="student_email" value="">
+
+<div class="worksheet">
+  <!-- Header -->
+  <div class="hec-header"><img src="assets/img/logo.png" alt="HEC Logo"></div>
+  <div class="ws-title">
+    <h1>I Have / I Don't Have</h1>
+    <div class="subtitle">Me, My School, and My Family &nbsp;•&nbsp; Grade 1 English &nbsp;•&nbsp; IB PYP</div>
+  </div>
+
+  <!-- Student name -->
+  <div class="student-row">
+    <div><label>Name: </label><input type="text" name="student_name" id="student_name" placeholder="Your name"></div>
+    <div><label>Date: </label><input type="text" name="student_date" id="student_date" placeholder="Today's date"></div>
+  </div>
+
+  <!-- ════════ PART 1 ════════ -->
+  <div class="part-header">
+    <span class="part-badge">Part 1</span>
+    <h2>Words We Will Use</h2>
+  </div>
+  <p class="part-instruction">Listen and say. Point to each word.</p>
+
+  <div class="word-grid">
+    <div class="word-col-header school">🏫 At School</div>
+    <div class="word-col-header family">👨‍👩‍👧 In My Family</div>
+    <div class="word-item">✏️ a pencil</div>   <div class="word-item">👩 a mother</div>
+    <div class="word-item">📖 a book</div>      <div class="word-item">👨 a father</div>
+    <div class="word-item">🎒 a bag</div>       <div class="word-item">👦 a brother</div>
+    <div class="word-item">🤝 a friend</div>    <div class="word-item">👧 a sister</div>
+    <div class="word-item">👩‍🏫 a teacher</div> <div class="word-item">👶 a baby</div>
+    <div class="word-item">🍱 a lunchbox</div>  <div class="word-item">👵 a grandma</div>
+  </div>
+
+  <!-- Sentence patterns -->
+  <div class="sentence-box">
+    <h3>Our Sentences</h3>
+    <p class="pattern"><span class="tick">✓</span>&nbsp; I have ____.</p>
+    <p class="pattern"><span class="cross">✗</span>&nbsp; I don't have ____.</p>
+    <p class="example">Examples: &nbsp;I have a pencil. &nbsp;&nbsp; I don't have a sister.</p>
+  </div>
+
+  <!-- Two special words -->
+  <h3 style="font-size:1.1rem;color:var(--plum);margin-bottom:12px;">🌟 Two Special Words for Talking with a Friend</h3>
+  <div class="special-words">
+    <!-- TOO -->
+    <div class="special-card too-card">
+      <div class="word-label" style="color:var(--sky);">1. too</div>
+      <div class="vn-label">🇻🇳 Vietnamese: <strong>cũng</strong> (= giống nhau / tôi cũng vậy)</div>
+      <div class="dialogue">
+        <strong>Friend:</strong> I have a brother.<br>
+        <strong>You:</strong> I have a brother, <em>too</em>. ← because YOU also have one!
+      </div>
+      <div class="tip">💡 Use <strong>too</strong> when you AGREE. Put it at the end.</div>
+    </div>
+    <!-- WHAT ABOUT YOU? -->
+    <div class="special-card way-card">
+      <div class="word-label" style="color:var(--rose);">2. What about you?</div>
+      <div class="vn-label">🇻🇳 Vietnamese: <strong>Còn bạn thì sao?</strong></div>
+      <div class="dialogue">
+        <strong>You:</strong> I have a red bag. <em>What about you?</em><br>
+        <strong>Friend:</strong> I have a blue bag.
+      </div>
+      <div class="tip">💡 Ask <strong>What about you?</strong> AFTER your sentence, so your friend can answer.</div>
+    </div>
+  </div>
+
+  <!-- ════════ PART 2 ════════ -->
+  <div class="part-header">
+    <span class="part-badge">Part 2</span>
+    <h2>My Sentences</h2>
+  </div>
+  <p class="part-instruction">Look at the picture. Write a sentence with <strong>I have</strong> or <strong>I don't have</strong>.</p>
+
+  <div class="picture-cards">
+    <!-- Card 1 – Backpack -->
+    <div class="pic-card">
+      <div class="pic-wrap">
+        <span class="pic-num">1</span>
+        <img src="assets/img/backpack.png" alt="A school backpack">
+      </div>
+      <div class="answer-area">
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-q="1" data-val="have" onclick="pickChoice(this)">✓ I have</button>
+          <button type="button" class="choice-btn" data-q="1" data-val="dont" onclick="pickChoice(this)">✗ I don't have</button>
+        </div>
+        <textarea name="OT:1" rows="2" placeholder="Write your sentence here…" id="q1"></textarea>
+      </div>
+    </div>
+    <!-- Card 2 – Dog -->
+    <div class="pic-card">
+      <div class="pic-wrap">
+        <span class="pic-num">2</span>
+        <img src="assets/img/pet_dog.png" alt="A pet dog">
+      </div>
+      <div class="answer-area">
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-q="2" data-val="have" onclick="pickChoice(this)">✓ I have</button>
+          <button type="button" class="choice-btn" data-q="2" data-val="dont" onclick="pickChoice(this)">✗ I don't have</button>
+        </div>
+        <textarea name="OT:2" rows="2" placeholder="Write your sentence here…" id="q2"></textarea>
+      </div>
+    </div>
+    <!-- Card 3 – Baby -->
+    <div class="pic-card">
+      <div class="pic-wrap">
+        <span class="pic-num">3</span>
+        <img src="assets/img/baby_sibling.png" alt="A baby brother or sister">
+      </div>
+      <div class="answer-area">
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-q="3" data-val="have" onclick="pickChoice(this)">✓ I have</button>
+          <button type="button" class="choice-btn" data-q="3" data-val="dont" onclick="pickChoice(this)">✗ I don't have</button>
+        </div>
+        <textarea name="OT:3" rows="2" placeholder="Write your sentence here…" id="q3"></textarea>
+      </div>
+    </div>
+    <!-- Card 4 – Bicycle -->
+    <div class="pic-card">
+      <div class="pic-wrap">
+        <span class="pic-num">4</span>
+        <img src="assets/img/bicycle.png" alt="A bicycle">
+      </div>
+      <div class="answer-area">
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-q="4" data-val="have" onclick="pickChoice(this)">✓ I have</button>
+          <button type="button" class="choice-btn" data-q="4" data-val="dont" onclick="pickChoice(this)">✗ I don't have</button>
+        </div>
+        <textarea name="OT:4" rows="2" placeholder="Write your sentence here…" id="q4"></textarea>
+      </div>
+    </div>
+    <!-- Card 5 – Grandparent -->
+    <div class="pic-card">
+      <div class="pic-wrap">
+        <span class="pic-num">5</span>
+        <img src="assets/img/grandparent.png" alt="A grandma or grandpa">
+      </div>
+      <div class="answer-area">
+        <div class="choice-row">
+          <button type="button" class="choice-btn" data-q="5" data-val="have" onclick="pickChoice(this)">✓ I have</button>
+          <button type="button" class="choice-btn" data-q="5" data-val="dont" onclick="pickChoice(this)">✗ I don't have</button>
+        </div>
+        <textarea name="OT:5" rows="2" placeholder="Write your sentence here…" id="q5"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button type="submit" class="submit-btn">📨 Send My Answers to Teacher</button>
+  </div>
+</div><!-- /worksheet -->
+</form>
+
+<!-- Completion overlay -->
+<div id="completion-overlay">
+  <h1>✅ Great Job!</h1>
+  <p>Teacher Victor has received your answers.</p>
+  <p style="margin-top:12px;font-size:1.4rem;">⭐ You are a <strong>Communicator!</strong> ⭐</p>
+  <button class="submit-btn" style="margin-top:24px;" onclick="window.close()">Close</button>
+</div>
+
+<script>
+/* ── choice buttons ── */
+function pickChoice(btn) {
+  var q = btn.getAttribute('data-q');
+  var val = btn.getAttribute('data-val');
+  var row = btn.parentElement;
+  var btns = row.querySelectorAll('.choice-btn');
+  btns.forEach(function(b) { b.classList.remove('selected-have','selected-dont'); });
+  btn.classList.add(val === 'have' ? 'selected-have' : 'selected-dont');
+
+  // Auto-fill helper text
+  var ta = document.getElementById('q' + q);
+  var items = ['a bag', 'a dog', 'a baby', 'a bicycle', 'a grandma'];
+  if (ta && !ta.value.trim()) {
+    ta.value = val === 'have'
+      ? 'I have ' + items[parseInt(q)-1] + '.'
+      : "I don't have " + items[parseInt(q)-1] + '.';
+  }
+}
+
+/* ── ExamView Submission Engine (from test.htm) ── */
+var listMap   = '000000000';
+var qtypeMap  = 'DDDDDDDDD';
+var ansMap    = ['','','','','',''];
+var ptsMap    = [1,1,1,1,1,1];
+
+function StripSpaces(s) {
+  var len = s.length;
+  for (var i = len - 1; i >= 0 && s.charAt(i) == ' '; --i) len = i;
+  return len === 0 ? '' : (len !== s.length ? s.substring(0, len) : s);
+}
+
+function HandleSubmit(f) {
+  f.student_name.value = StripSpaces(f.student_name.value);
+  if (f.student_name.value === '') {
+    alert('Please write your name first! 😊');
+    return false;
+  }
+
+  // Count blanks
+  var numBlank = 0;
+  for (var i = 1; i <= 5; i++) {
+    var ta = document.getElementById('q' + i);
+    if (ta && !ta.value.trim()) numBlank++;
+  }
+  if (numBlank > 0) {
+    if (!confirm('You still have ' + numBlank + ' empty answer(s). Send anyway?'))
+      return false;
+  }
+
+  // Build score details
+  var details = [];
+  for (var i = 1; i <= 5; i++) {
+    var ta = document.getElementById('q' + i);
+    details.push('?--/' + ptsMap[i-1]);
+  }
+  f.score_details.value = details.join('|');
+  f.score_correct.value = 0;
+  f.score_possible.value = 0;
+  f.score_percent.value = 0;
+
+  // AJAX submit + show overlay
+  setTimeout(function() {
+    var formData = new FormData(f);
+    fetch(f.action, { method: 'POST', body: formData }).catch(function(){});
+    document.getElementById('completion-overlay').style.display = 'flex';
+  }, 100);
+  return false;
+}
+
+function AllowReset() {
+  return window.confirm('Clear all your answers?');
+}
+
+/* ── Pre-fill name from localStorage ── */
+document.addEventListener('DOMContentLoaded', function() {
+  var saved = localStorage.getItem('unit3_student_name');
+  if (saved && document.TestForm && document.TestForm.student_name) {
+    document.TestForm.student_name.value = saved;
+  }
+  // Save name on change
+  var nameInput = document.getElementById('student_name');
+  if (nameInput) {
+    nameInput.addEventListener('change', function() {
+      localStorage.setItem('unit3_student_name', this.value);
+    });
+  }
+});
+</script>
+</body>
+</html>

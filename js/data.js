@@ -101,76 +101,7 @@ window.AppData = {
     { pattern: "Who's this? He's/She's my [noun].",     vi: "Đây là ai? Đây là … của tôi." }
   ],
 
-  /* ══════════════════════════════════════════════
-     MODULE — ANALYZE (See-Think-Wonder)
-     ══════════════════════════════════════════════ */
-  analyzeRounds: [
-    {
-      segmentId: 'seg1',
-      prompt: 'What is she doing?',
-      promptVi: 'Cô ấy đang làm gì?',
-      icons: [
-        { id: 'surprised', emoji: '😮', label: 'Surprised', labelVi: 'Ngạc nhiên' },
-        { id: 'happy',     emoji: '😊', label: 'Happy',     labelVi: 'Vui vẻ' },
-        { id: 'sad',       emoji: '😢', label: 'Sad',       labelVi: 'Buồn' }
-      ],
-      correct: 'surprised',
-      sentence: "She's surprised! She's a student.",
-      sentenceVi: "Cô ấy ngạc nhiên! Cô ấy là học sinh."
-    },
-    {
-      segmentId: 'seg2',
-      prompt: 'What is he doing?',
-      promptVi: 'Cậu ấy đang làm gì?',
-      icons: [
-        { id: 'painting',  emoji: '🎨', label: 'Painting',  labelVi: 'Vẽ' },
-        { id: 'reading',   emoji: '📖', label: 'Reading',   labelVi: 'Đọc sách' },
-        { id: 'running',   emoji: '🏃', label: 'Running',   labelVi: 'Chạy' }
-      ],
-      correct: 'painting',
-      sentence: "He's painting. He's a student.",
-      sentenceVi: "Cậu ấy đang vẽ. Cậu ấy là học sinh."
-    },
-    {
-      segmentId: 'seg3',
-      prompt: 'How is she feeling?',
-      promptVi: 'Cô ấy cảm thấy thế nào?',
-      icons: [
-        { id: 'happy',     emoji: '😊', label: 'Happy',     labelVi: 'Vui vẻ' },
-        { id: 'angry',     emoji: '😠', label: 'Angry',     labelVi: 'Tức giận' },
-        { id: 'sad',       emoji: '😢', label: 'Sad',       labelVi: 'Buồn' }
-      ],
-      correct: 'happy',
-      sentence: "She's happy! She's my friend.",
-      sentenceVi: "Cô ấy vui vẻ! Cô ấy là bạn tôi."
-    },
-    {
-      segmentId: 'seg4',
-      prompt: 'What is she doing?',
-      promptVi: 'Cô ấy đang làm gì?',
-      icons: [
-        { id: 'reading',   emoji: '📖', label: 'Reading',   labelVi: 'Đọc sách' },
-        { id: 'painting',  emoji: '🎨', label: 'Painting',  labelVi: 'Vẽ' },
-        { id: 'singing',   emoji: '🎤', label: 'Singing',   labelVi: 'Hát' }
-      ],
-      correct: 'reading',
-      sentence: "She's reading. She's a teacher.",
-      sentenceVi: "Cô ấy đang đọc. Cô ấy là giáo viên."
-    },
-    {
-      segmentId: 'seg5',
-      prompt: 'How is she feeling?',
-      promptVi: 'Cô ấy cảm thấy thế nào?',
-      icons: [
-        { id: 'happy',     emoji: '😊', label: 'Happy',     labelVi: 'Vui vẻ' },
-        { id: 'surprised', emoji: '😮', label: 'Surprised', labelVi: 'Ngạc nhiên' },
-        { id: 'sleepy',    emoji: '😴', label: 'Sleepy',    labelVi: 'Buồn ngủ' }
-      ],
-      correct: 'happy',
-      sentence: "She's happy! She's on a trip.",
-      sentenceVi: "Cô ấy vui vẻ! Cô ấy đang đi chơi."
-    }
-  ],
+
 
   /* ══════════════════════════════════════════════
      MODULE — EVALUATE (Spot the Bug)

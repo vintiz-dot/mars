@@ -13,7 +13,6 @@
     modulesCompleted: {
       vocab:    false,
       video:    false,
-      analyze:  false,
       evaluate: false,
       create:   false,
       story:    false
@@ -25,18 +24,17 @@
   // Expose state for other modules (e.g., story.js conditional writing)
   window.AppState = state;
 
-  const VIEWS = ['welcome', 'vocab', 'video', 'analyze', 'evaluate', 'create', 'story', 'project', 'complete'];
+  const VIEWS = ['welcome', 'vocab', 'video', 'evaluate', 'create', 'story', 'project', 'complete'];
   const MODULES = {
     vocab:    { module: window.VocabModule,    navLabel: 'Words',   navIcon: '📖' },
     video:    { module: window.VideoModule,    navLabel: 'Video',   navIcon: '🎬' },
-    analyze:  { module: window.AnalyzeModule,  navLabel: 'Analyze', navIcon: '🔍' },
     evaluate: { module: window.EvaluateModule, navLabel: 'Bug',     navIcon: '🐛' },
     create:   { module: window.CreateModule,   navLabel: 'Build',   navIcon: '🔨' },
     story:    { module: window.StoryModule,    navLabel: 'Story',   navIcon: '📝' },
     project:  { module: window.ProjectModule,  navLabel: 'Project', navIcon: '📸' }
   };
 
-  const MODULE_ORDER = ['vocab', 'video', 'analyze', 'evaluate', 'create', 'story', 'project'];
+  const MODULE_ORDER = ['vocab', 'video', 'evaluate', 'create', 'story', 'project'];
 
   /* ══════════════════════════════════════════════
      ROUTER
@@ -270,7 +268,7 @@
         <div class="progress-bar">
           <div class="progress-fill" style="width:100%"></div>
         </div>
-        <p class="progress-label">6 / 6 complete</p>
+        <p class="progress-label">5 / 5 complete</p>
       </div>
 
       <!-- Writing Assignment -->
